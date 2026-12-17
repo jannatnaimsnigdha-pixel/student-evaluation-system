@@ -11,7 +11,9 @@
 ## Show in this order (about 4–5 minutes)
 
 1. **Open the GitHub repository** and show the commit history.
-   - Seven meaningful commits are already pushed: six implementation/documentation commits plus this report draft.
+   - Multiple meaningful feature commits are already pushed.
+   - Open the repository directly: https://github.com/jannatnaimsnigdha-pixel/student-evaluation-system
+   - If GitHub's "My contributions" search shows 0 repositories, use **My repositories** in the left sidebar or the direct URL above. Contribution search can lag for a brand-new repository.
    - Do not claim a long multi-day history yet: the implementation was completed after midnight on 18 December. Say honestly that the project started on Day 4 and the remaining daily commits will follow on Days 6–10.
 2. **Open the README and `database/init.sql`.**
    - Show prerequisites, setup steps, sample accounts and the database script.
@@ -64,7 +66,7 @@ Do not claim that the change request, peer testing or final defence are complete
 
 ## One important honesty point
 
-The commit dates are real. Do not let anyone change or fake them. The project currently has seven meaningful commits from this working session; multi-day history must come from continuing work on the remaining actual days. This is the same rule recorded in the AI Usage Log.
+The commit dates are real. Do not let anyone change or fake them. The project currently has a series of meaningful commits from this working session; multi-day history must come from continuing work on the remaining actual days. This is the same rule recorded in the AI Usage Log.
 
 ## Before you walk into the check
 
