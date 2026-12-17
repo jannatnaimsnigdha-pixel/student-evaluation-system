@@ -3,6 +3,7 @@ package com.campus.evaluation.controller;
 import com.campus.evaluation.dto.BaseScoreRequest;
 import com.campus.evaluation.dto.CreateDeductionRequest;
 import com.campus.evaluation.dto.RankingRowDto;
+import com.campus.evaluation.dto.SchoolClassDto;
 import com.campus.evaluation.dto.StudentScoreDetailDto;
 import com.campus.evaluation.dto.StudentScoreRowDto;
 import com.campus.evaluation.dto.UpdateDeductionRequest;
@@ -29,6 +30,12 @@ public class ScoreController {
 
     public ScoreController(ScoreService scoreService) {
         this.scoreService = scoreService;
+    }
+
+    @GetMapping("/scores/classes")
+    @PreAuthorize("hasAnyRole('ADMIN','ADVISOR')")
+    public List<SchoolClassDto> manageableClasses() {
+        return scoreService.manageableClasses();
     }
 
     @GetMapping("/scores/students")

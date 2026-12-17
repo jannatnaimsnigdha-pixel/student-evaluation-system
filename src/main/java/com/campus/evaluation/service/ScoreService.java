@@ -5,6 +5,7 @@ import com.campus.evaluation.dto.BonusItemDto;
 import com.campus.evaluation.dto.CreateDeductionRequest;
 import com.campus.evaluation.dto.DeductionDto;
 import com.campus.evaluation.dto.RankingRowDto;
+import com.campus.evaluation.dto.SchoolClassDto;
 import com.campus.evaluation.dto.StudentScoreDetailDto;
 import com.campus.evaluation.dto.StudentScoreRowDto;
 import com.campus.evaluation.dto.UpdateDeductionRequest;
@@ -69,6 +70,26 @@ public class ScoreService {
         this.majorRepository = majorRepository;
         this.currentUserService = currentUserService;
         this.accessScopeService = accessScopeService;
+    }
+
+    @Transactional(readOnly = true)
+    public List<SchoolClassDto> manageableClasses() {
+        User actor = currentUserService.requireCurrentUser();
+        if (actor.getRole() != Role.ADMIN && actor.getRole() != Role.ADVISOR) {
+            throw new BusinessException(HttpStatus.FORBIDDEN, "Only administrators and advisors can list manageable classes.");
+        }
+        List<SchoolClass> classes = actor.getRole() == Role.ADMIN
+                ? new ArrayList<>(schoolClassRepository.findAllByOrderByNameAsc())
+                : new ArrayList<>(actor.getAdvisedClasses());
+        classes.sort(Comparator.comparing(SchoolClass::getName));
+        return classes.stream().map(schoolClass -> new SchoolClassDto(
+                schoolClass.getId(),
+                schoolClass.getCode(),
+                schoolClass.getName(),
+                schoolClass.getMajor().getId(),
+                schoolClass.getMajor().getName(),
+                userRepository.countByRoleAndClassGroupIdAndEnabledTrue(Role.STUDENT, schoolClass.getId())
+        )).toList();
     }
 
     @Transactional(readOnly = true)
