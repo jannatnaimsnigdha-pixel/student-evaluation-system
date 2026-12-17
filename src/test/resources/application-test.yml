@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    show-sql: false
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 16MB
+
+app:
+  jwt:
+    secret: test-secret-key-that-is-long-enough-for-hs256-testing-123456
+    expiration-minutes: 480
+  upload:
+    directory: target/test-uploads
+    max-files: 3
+    max-file-size-bytes: 5242880
+  seed:
+    enabled: false
+  cors:
+    allowed-origins: http://localhost:5173

@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: student-evaluation-system
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/student_evaluation?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=UTF-8}
+    username: ${DB_USERNAME:eval_app}
+    password: ${DB_PASSWORD:EvalApp@2026}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: false
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 16MB
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:day4-course-project-demo-secret-key-change-me-in-production-2026}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:480}
+  upload:
+    directory: ${UPLOAD_DIR:uploads}
+    max-files: 3
+    max-file-size-bytes: 5242880
+  seed:
+    enabled: ${SEED_ENABLED:true}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+
+logging:
+  level:
+    org.springframework.security: INFO
