@@ -292,6 +292,8 @@ All endpoints except `POST /api/auth/login` require a valid `Authorization: Bear
 - [Test cases](docs/test-cases.md)
 - [AI Usage Log](docs/ai-usage-log.md)
 - [Live defence guide](docs/defense-guide.md)
+- [Day 5 instructor check sheet](docs/day5-check.md)
+- [Project report — Day 5 working draft (PDF)](docs/report/CampusEval_Project_Report.pdf) · [DOCX](docs/report/CampusEval_Project_Report.docx)
 - [Architecture diagram](docs/diagrams/architecture.png) ([Mermaid source](docs/diagrams/architecture.mmd))
 - [ER diagram](docs/diagrams/er-diagram.png) ([Mermaid source](docs/diagrams/er-diagram.mmd))
 - [Application state diagram](docs/diagrams/application-state.png) ([Mermaid source](docs/diagrams/application-state.mmd))

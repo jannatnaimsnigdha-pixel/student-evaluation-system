@@ -1,0 +1,75 @@
+erDiagram
+    majors ||--o{ school_classes : contains
+    school_classes ||--o{ users : "students and representatives"
+    users ||--o{ advisor_classes : advises
+    school_classes ||--o{ advisor_classes : "assigned to"
+    users ||--o{ bonus_applications : submits
+    evaluation_categories ||--o{ bonus_applications : classifies
+    bonus_applications ||--o{ application_attachments : stores
+    bonus_applications ||--o{ review_history : records
+    users ||--o{ review_history : performs
+    users ||--o| base_scores : has
+    users ||--o{ deduction_records : receives
+    evaluation_categories ||--o{ deduction_records : classifies
+
+    majors {
+        bigint id PK
+        varchar code UK
+        varchar name UK
+    }
+    school_classes {
+        bigint id PK
+        varchar code UK
+        varchar name
+        bigint major_id FK
+    }
+    users {
+        bigint id PK
+        varchar username UK
+        varchar role
+        varchar student_no UK
+        bigint class_id FK
+    }
+    advisor_classes {
+        bigint user_id PK,FK
+        bigint class_id PK,FK
+    }
+    evaluation_categories {
+        bigint id PK
+        varchar name UK
+        varchar type
+        decimal default_points
+        decimal max_points
+    }
+    bonus_applications {
+        bigint id PK
+        bigint student_id FK
+        bigint category_id FK
+        varchar status
+        decimal requested_points
+        decimal final_points
+        bigint version
+    }
+    application_attachments {
+        bigint id PK
+        bigint application_id FK
+        varchar original_file_name
+    }
+    review_history {
+        bigint id PK
+        bigint application_id FK
+        bigint reviewer_id FK
+        varchar action
+        datetime created_at
+    }
+    base_scores {
+        bigint id PK
+        bigint student_id FK
+        decimal score
+    }
+    deduction_records {
+        bigint id PK
+        bigint student_id FK
+        bigint category_id FK
+        decimal points
+    }

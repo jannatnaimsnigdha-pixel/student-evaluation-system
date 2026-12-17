@@ -1,0 +1,28 @@
+flowchart LR
+    subgraph Browser
+        UI["Vue 3 SPA\nElement Plus + ECharts"]
+        LS["localStorage\nJWT + profile"]
+    end
+
+    subgraph API["Spring Boot 4 REST API"]
+        SEC["Spring Security\nJWT + RBAC + data scope"]
+        CTRL["REST controllers\nvalidation"]
+        SVC["Domain services\nreview workflow, scoring, ranking"]
+        JPA["Spring Data JPA"]
+        FILE["File storage service"]
+        XLSX["Apache POI\nexcel export"]
+    end
+
+    DB[("MySQL 8")]
+    FS[("uploads/")]
+
+    UI -->|"JSON + Bearer token"| SEC
+    LS -.-> SEC
+    SEC --> CTRL
+    CTRL --> SVC
+    SVC --> JPA
+    JPA --> DB
+    SVC --> FILE
+    FILE --> FS
+    SVC --> XLSX
+    XLSX --> UI

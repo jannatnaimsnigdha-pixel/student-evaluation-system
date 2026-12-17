@@ -10,8 +10,11 @@ const MERMAID_CDN = 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js
 
 const sources = [
   { input: 'er-diagram.mmd', output: 'er-diagram.png', width: 1700, height: 1400 },
+  { input: 'er-diagram-core.mmd', output: 'er-diagram-core.png', width: 1300, height: 1100 },
+  { input: 'er-diagram-report.mmd', output: 'er-diagram-report.png', width: 1300, height: 1100 },
   { input: 'application-state.mmd', output: 'application-state.png', width: 1300, height: 900 },
-  { input: 'architecture.mmd', output: 'architecture.png', width: 1500, height: 900 }
+  { input: 'architecture.mmd', output: 'architecture.png', width: 1500, height: 900 },
+  { input: 'architecture-report.mmd', output: 'architecture-report.png', width: 1600, height: 800 }
 ]
 
 const browser = await chromium.launch({ executablePath: EDGE, headless: true })
