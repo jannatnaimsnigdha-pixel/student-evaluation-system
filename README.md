@@ -169,8 +169,9 @@ Browser smoke tests require both servers to be running and Microsoft Edge instal
 
 ```bash
 cd frontend
-npm run test:ui      # captures the docs/screenshots set
-npm run test:e2e     # creates, reviews and approves a test application
+npm run test:ui       # captures the docs/screenshots set
+npm run test:e2e      # creates, reviews and approves a test application
+npm run test:returned # edits and resubmits the seeded returned application
 ```
 
 Set `EDGE_PATH` if Edge is installed somewhere other than the default path.
@@ -290,6 +291,8 @@ All endpoints except `POST /api/auth/login` require a valid `Authorization: Bear
 - [Project plan and milestones](docs/project-plan.md)
 - [Test cases](docs/test-cases.md)
 - [AI Usage Log](docs/ai-usage-log.md)
+- [Live defence guide](docs/defense-guide.md)
+- [Architecture diagram](docs/diagrams/architecture.png) ([Mermaid source](docs/diagrams/architecture.mmd))
 - [ER diagram](docs/diagrams/er-diagram.png) ([Mermaid source](docs/diagrams/er-diagram.mmd))
 - [Application state diagram](docs/diagrams/application-state.png) ([Mermaid source](docs/diagrams/application-state.mmd))
 - [Score workflow](docs/diagrams/score-workflow.png)

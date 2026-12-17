@@ -9,7 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test:ui": "node scripts/ui-smoke.mjs",
-    "test:e2e": "node scripts/e2e-workflow.mjs"
+    "test:e2e": "node scripts/e2e-workflow.mjs",
+    "test:returned": "node scripts/returned-flow.mjs"
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.2",

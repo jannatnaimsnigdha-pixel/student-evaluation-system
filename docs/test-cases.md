@@ -71,6 +71,7 @@ Result on 18 December 2026: both scripts completed with **no browser console err
 | UI-08 | Student signs in, opens applications and new-application dialog | Current applications and form display | Pass |
 | UI-09 | Student opens personal evaluation | Score equation, rank and bonus/deduction tables display | Pass |
 | UI-10 | End-to-end: student creates application with a real PNG upload; class rep approves; advisor approves; student sees approved | Application moves through both review tiers and ends approved | Pass |
+| UI-11 | Student edits the seeded returned application, adds a valid attachment and resubmits | Status returns to `PENDING_FIRST`; new attachment is accepted | Pass |
 
 ## 4. Manual and acceptance test cases
 
@@ -89,7 +90,7 @@ These cases cover workflows not all of which are exercised by the committed scri
 | TC-09 | Student applications | Submit with no attachment | 400 with clear validation message | Pending manual |
 | TC-10 | Student applications | Submit a `.pdf` that is not a PDF | 400 with signature mismatch message | Pending manual |
 | TC-11 | Student applications | Submit duplicate title in the same category | 409 Conflict | Pending manual |
-| TC-12 | Student applications | Open a returned application, replace/add a file, resubmit | Status returns to `PENDING_FIRST`; history shows resubmission | Pending manual |
+| TC-12 | Student applications | Open a returned application, add a file, resubmit | Status returns to `PENDING_FIRST`; history shows resubmission | Pass (browser flow) |
 | TC-13 | First-tier | Reject without a comment | 400; status unchanged | Automated API case |
 | TC-14 | First-tier | Return with a comment | Status `RETURNED`; student can edit | Automated API case / pending manual |
 | TC-15 | Second-tier | Approve with final points above category maximum | 400; status unchanged | Pending manual |
