@@ -1,0 +1,16 @@
+stateDiagram-v2
+    [*] --> PENDING_FIRST: Student submits with required files
+    PENDING_FIRST --> PENDING_SECOND: Class representative approves
+    PENDING_FIRST --> REJECTED: Class representative rejects
+    PENDING_FIRST --> RETURNED: Class representative returns
+    PENDING_FIRST --> PENDING_FIRST: Duplicate submit blocked
+
+    PENDING_SECOND --> APPROVED: Advisor confirms final points
+    PENDING_SECOND --> REJECTED: Advisor rejects
+    PENDING_SECOND --> RETURNED: Advisor returns
+
+    RETURNED --> PENDING_FIRST: Student edits and resubmits
+
+    APPROVED --> [*]: Points added to score
+    REJECTED --> [*]: No points added
+    RETURNED --> RETURNED: Add or remove attachments

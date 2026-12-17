@@ -1,0 +1,29 @@
+flowchart TB
+    subgraph Client["Client"]
+        UI["Vue 3 SPA\nElement Plus + ECharts"]
+        Token["Browser localStorage\nJWT + profile"]
+    end
+
+    subgraph Backend["Spring Boot 4 REST API"]
+        Security["Spring Security\nJWT filter + RBAC + data scope"]
+        API["REST controllers\nrequest validation"]
+        Services["Services\nreview workflow + scoring + ranking"]
+        JPA["Spring Data JPA"]
+        Files["File storage service\nPDF / PNG / JPG"]
+        Excel["Apache POI\nXLSX export"]
+    end
+
+    DB[("MySQL 8\nstudent_evaluation")]
+    FS[("uploads/\nlocal files")]
+
+    UI -->|"JSON + Bearer token"| Security
+    Token -.-> Security
+    Security --> API
+    API --> Services
+    Services --> JPA
+    JPA --> DB
+    Services --> Files
+    Files --> FS
+    Services --> Excel
+    Excel --> UI
+    UI --- Token

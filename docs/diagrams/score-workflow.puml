@@ -1,0 +1,41 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam backgroundColor #FFFFFF
+skinparam ActivityBorderColor #3C5C7A
+skinparam ActivityBackgroundColor #F7FAFD
+skinparam ActivityFontColor #18324A
+skinparam ArrowColor #5E7B95
+
+title Score calculation and ranking workflow
+
+start
+:Administrator configures evaluation categories\nand maximum points;
+:Advisor or administrator enters\nbase academic score;
+:Advisor or administrator records\ndisciplinary deductions;
+:Student submits bonus applications\nwith supporting attachments;
+:Class representative reviews\n(first tier);
+if (approved?) then (yes)
+  :Advisor reviews and confirms\nfinal bonus points;
+  if (approved?) then (yes)
+    :Application contributes final points;
+  else (rejected or returned)
+    :No points are added;
+  endif
+else (rejected or returned)
+  :No points are added;
+endif
+
+:Calculate total:\nbase score + approved bonus − deductions;
+:Build class ranking and major ranking;
+if (equal totals?) then (yes)
+  :Assign the same competition rank;
+else (no)
+  :Assign the next sequential rank;
+endif
+:Export class sheet or individual report;
+stop
+
+@enduml

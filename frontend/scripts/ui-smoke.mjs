@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 const BASE = 'http://127.0.0.1:5173'
-const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
+const EDGE = process.env.EDGE_PATH || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const OUT = path.resolve(process.cwd(), '..', 'docs', 'screenshots')
 fs.mkdirSync(OUT, { recursive: true })
 

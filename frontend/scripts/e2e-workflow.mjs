@@ -2,7 +2,7 @@ import { chromium } from 'playwright-core'
 import path from 'node:path'
 
 const BASE = 'http://127.0.0.1:5173'
-const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
+const EDGE = process.env.EDGE_PATH || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const TEST_TITLE = `E2E Service Award ${Date.now()}`
 const FILE = path.resolve(process.cwd(), '..', 'sample-data', 'supporting-document.png')
 

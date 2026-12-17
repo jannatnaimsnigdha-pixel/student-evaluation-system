@@ -1,0 +1,112 @@
+erDiagram
+    majors ||--o{ school_classes : has
+    school_classes ||--o{ users : "students_representatives"
+    users ||--o{ advisor_classes : advises
+    school_classes ||--o{ advisor_classes : has_advisors
+    users ||--o{ bonus_applications : submits
+    evaluation_categories ||--o{ bonus_applications : classifies
+    bonus_applications ||--o{ application_attachments : stores
+    bonus_applications ||--o{ review_history : records
+    users ||--o{ review_history : reviewer
+    users ||--o| base_scores : "base_score"
+    users ||--o{ base_scores : "updated_by"
+    users ||--o{ deduction_records : receives
+    evaluation_categories ||--o{ deduction_records : "deduction_type"
+    users ||--o{ deduction_records : records
+    users ||--o{ bonus_applications : "first_reviewer"
+    users ||--o{ bonus_applications : "second_reviewer"
+
+    majors {
+        bigint id PK
+        varchar code UK
+        varchar name UK
+        datetime created_at
+    }
+    school_classes {
+        bigint id PK
+        varchar code UK
+        varchar name
+        bigint major_id FK
+        datetime created_at
+    }
+    users {
+        bigint id PK
+        varchar username UK
+        varchar password_hash
+        varchar full_name
+        varchar email
+        varchar student_no UK
+        varchar role
+        boolean enabled
+        bigint class_id FK
+        datetime created_at
+        datetime updated_at
+    }
+    advisor_classes {
+        bigint user_id PK,FK
+        bigint class_id PK,FK
+    }
+    evaluation_categories {
+        bigint id PK
+        varchar name UK
+        varchar type
+        decimal default_points
+        decimal max_points
+        boolean active
+        int sort_order
+        varchar description
+    }
+    bonus_applications {
+        bigint id PK
+        bigint student_id FK
+        bigint category_id FK
+        varchar title
+        varchar description
+        decimal requested_points
+        decimal final_points
+        varchar status
+        datetime submitted_at
+        datetime updated_at
+        bigint first_reviewer_id FK
+        datetime first_reviewed_at
+        varchar first_comment
+        bigint second_reviewer_id FK
+        datetime second_reviewed_at
+        varchar second_comment
+        bigint version
+    }
+    application_attachments {
+        bigint id PK
+        bigint application_id FK
+        varchar original_file_name
+        varchar stored_file_name
+        varchar content_type
+        bigint size_bytes
+        datetime uploaded_at
+    }
+    review_history {
+        bigint id PK
+        bigint application_id FK
+        bigint reviewer_id FK
+        varchar action
+        varchar comment
+        datetime created_at
+    }
+    base_scores {
+        bigint id PK
+        bigint student_id FK,UK
+        decimal score
+        bigint updated_by_id FK
+        datetime created_at
+        datetime updated_at
+    }
+    deduction_records {
+        bigint id PK
+        bigint student_id FK
+        bigint category_id FK
+        decimal points
+        varchar reason
+        bigint recorded_by_id FK
+        datetime recorded_at
+        datetime updated_at
+    }
